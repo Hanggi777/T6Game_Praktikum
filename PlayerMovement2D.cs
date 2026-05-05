@@ -5,21 +5,32 @@ public class PlayerMovement2D : MonoBehaviour
     public float speed = 5f;
 
     private Rigidbody2D rb;
-    private Vector2 move;
+    private Vector2 moveInput;
 
-    void Start()
+    void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
     }
 
     void Update()
     {
-        move.x = Input.GetAxis("Horizontal");
-        move.y = Input.GetAxis("Vertical");
+        // Ambil input
+        moveInput.x = Input.GetAxisRaw("Horizontal");
+        moveInput.y = Input.GetAxisRaw("Vertical");
+
+        // Biar gerakan diagonal gak lebih cepat
+        moveInput = moveInput.normalized;
     }
 
     void FixedUpdate()
+{
+    if (moveInput == Vector2.zero)
     {
-        rb.velocity = move.normalized * speed;
+        rb.velocity = Vector2.zero;
     }
+    else
+    {
+        rb.velocity = moveInput * speed;
+    }
+}
 }
